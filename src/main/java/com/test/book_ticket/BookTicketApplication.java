@@ -1,5 +1,6 @@
 package com.test.book_ticket;
 
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
@@ -13,7 +14,9 @@ public class BookTicketApplication {
 
 
     public static void main(String[] args) {
-        SpringApplication.run(BookTicketApplication.class, args);
+      SpringApplication.run(BookTicketApplication.class, args);
+
+        log.info("|| Application Started ||");
     }
 
 }
