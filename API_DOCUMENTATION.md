@@ -42,6 +42,7 @@ The project follows REST API conventions.
 6. All request and response bodies use JSON unless specified otherwise.
 7. All protected endpoints require authentication and appropriate authorization.
 
+** for every authentic request check response. status == 403 if yes then redirect to login page ,Except for login and signup 
 ---
 
 # 2. HTTP STATUS CODES
