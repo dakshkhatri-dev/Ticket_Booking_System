@@ -32,14 +32,13 @@ public class cityController {
     @PostMapping("/city")
     public ResponseEntity<ApiSuccessResponse<cityDto>> createCity(@Valid  @RequestBody ApiRequestCity apiRequestCity){
 
-          cityDto createdData = cityService.createCity(apiRequestCity);
+         cityDto createdData = cityService.createCity(apiRequestCity);
 
-        URI location = ServletUriComponentsBuilder
+       URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(createdData.Id())
                 .toUri();
-
 
         return ResponseEntity.created(location)
                 .body(new ApiSuccessResponse<>(" CREATE_SUCCESS ",createdData));

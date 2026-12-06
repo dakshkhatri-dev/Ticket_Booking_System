@@ -6,6 +6,7 @@ import com.test.book_ticket.entity.City;
 import com.test.book_ticket.exception.AlreadyExistException;
 import com.test.book_ticket.exception.NotFoundException;
 import com.test.book_ticket.repository.cityRepo;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -18,10 +19,13 @@ public class cityService {
     public cityService(cityRepo cityrepo){
         this.cityrepo = cityrepo ;
     }
+
 // Create service
     /**
      * service -  check city already exist or not , if exist throw error else create new save and return as dto object */
+
     public cityDto createCity(ApiRequestCity req) {
+
 
         if (cityrepo.existsByNameAndState(req.name(),  req.state())) {
             throw new AlreadyExistException(
@@ -38,6 +42,8 @@ public class cityService {
          return new cityDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
 
     }
+
+
     // Update service
 /**
  * service first check  incoming id exist or not if not , notfoundexception , if yes check does old and new data not same
