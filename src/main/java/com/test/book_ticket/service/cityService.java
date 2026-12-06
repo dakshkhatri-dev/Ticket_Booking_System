@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class cityService {
@@ -34,8 +35,8 @@ public class cityService {
         }
 
         City city = new City();
-          city.setName(req.name());
-          city.setState(req.state());
+          city.setName(req.name().toLowerCase().trim());
+          city.setState(req.state().toLowerCase().trim());
 
          City savedCity = cityrepo.save(city);
 
@@ -49,6 +50,7 @@ public class cityService {
  * service first check  incoming id exist or not if not , notfoundexception , if yes check does old and new data not same
  * update value via setters , and save return cityDto with updated data to controller
  * Duty completed */
+
  public cityDto updateCity(cityDto req) {
 
         City city = cityrepo.findById(req.Id()).orElse(null);
