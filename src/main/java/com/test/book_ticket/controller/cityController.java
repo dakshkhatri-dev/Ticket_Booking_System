@@ -1,8 +1,6 @@
 package com.test.book_ticket.controller;
 
-import com.test.book_ticket.dto.ApiRequestCity;
-import com.test.book_ticket.dto.ApiSuccessResponse;
-import com.test.book_ticket.dto.cityDto;
+import com.test.book_ticket.dto.*;
 import com.test.book_ticket.service.cityService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -30,9 +28,9 @@ public class cityController {
        * Controller -  in return generated response with Response Entity .status .body
        * Exception - Already Exist Exception //  MethodArgumentNotValidException*/
     @PostMapping("/city")
-    public ResponseEntity<ApiSuccessResponse<cityDto>> createCity(@Valid  @RequestBody ApiRequestCity apiRequestCity){
+    public ResponseEntity<ApiSuccessResponse<cityResponseDto>> createCity(@Valid  @RequestBody cityRequestDto cityRequestDto){
 
-         cityDto createdData = cityService.createCity(apiRequestCity);
+         cityResponseDto  createdData = cityService.createCity(cityRequestDto);
 
        URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -49,9 +47,9 @@ public class cityController {
     /** secured
      * cityDto here - used as receiver and response both
      * Exceptions -  Not Found Exception // Already Exist Exception //MethodArgumentNotValidException*/
-    public ResponseEntity<ApiSuccessResponse<cityDto>> updateCity(@Valid  @RequestBody cityDto req ){
+    public ResponseEntity<ApiSuccessResponse<cityResponseDto>> updateCity(@Valid  @RequestBody cityResponseDto req ){
 
-        cityDto updatedData = cityService.updateCity(req);
+        cityResponseDto updatedData = cityService.updateCity(req);
 
         return ResponseEntity.ok().body(new ApiSuccessResponse<>(" UPDATE_SUCCESS ",updatedData));
     }
@@ -62,9 +60,9 @@ public class cityController {
      * GET -  get record list send to client
      * It uses success response send single object or list
      * Exceptions -  record not found [class - NOT found Exception ]*/
-    public ResponseEntity<ApiSuccessResponse<List<cityDto>>> getCity(){
+    public ResponseEntity<ApiSuccessResponse<List<cityResponseDto>>> getCity(){
 
-            List<cityDto> cityList = cityService.getAllCity();
+            List<cityResponseDto> cityList = cityService.getAllCity();
 
        return ResponseEntity.ok().body(new ApiSuccessResponse<>(" GET_SUCCESS ",cityList));
     }

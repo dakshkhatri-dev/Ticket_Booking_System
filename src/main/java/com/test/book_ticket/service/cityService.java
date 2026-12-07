@@ -1,17 +1,16 @@
 package com.test.book_ticket.service;
 
-import com.test.book_ticket.dto.ApiRequestCity;
-import com.test.book_ticket.dto.cityDto;
+
+import com.test.book_ticket.dto.cityRequestDto;
+import com.test.book_ticket.dto.cityResponseDto;
 import com.test.book_ticket.entity.City;
 import com.test.book_ticket.exception.AlreadyExistException;
 import com.test.book_ticket.exception.NotFoundException;
 import com.test.book_ticket.repository.cityRepo;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 @Service
 public class cityService {
@@ -25,7 +24,7 @@ public class cityService {
     /**
      * service -  check city already exist or not , if exist throw error else create new save and return as dto object */
 
-    public cityDto createCity(ApiRequestCity req) {
+    public cityResponseDto createCity(cityRequestDto req) {
 
 
         if (cityrepo.existsByNameAndState(req.name(),  req.state())) {
@@ -40,7 +39,7 @@ public class cityService {
 
          City savedCity = cityrepo.save(city);
 
-         return new cityDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
+         return new cityResponseDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
 
     }
 
@@ -51,7 +50,7 @@ public class cityService {
  * update value via setters , and save return cityDto with updated data to controller
  * Duty completed */
 
- public cityDto updateCity(cityDto req) {
+ public cityResponseDto updateCity(cityResponseDto req) {
 
         City city = cityrepo.findById(req.Id()).orElse(null);
 
@@ -66,7 +65,7 @@ public class cityService {
         city.setState(req.state());
         City savedCity = cityrepo.save(city);
 
-        return new cityDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
+        return new cityResponseDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
 
  }
 
@@ -74,14 +73,14 @@ public class cityService {
     /**
      * this service -  get all records , create object of each record then add each to list
      * return list to controller */
- public List<cityDto> getAllCity(){
+ public List<cityResponseDto> getAllCity(){
 
 
 
-     ArrayList<cityDto> cityDtos = new ArrayList<>();
+     ArrayList<cityResponseDto> cityDtos = new ArrayList<>();
 
      for (City city1 : cityrepo.findAll()) {
-         cityDtos.add(new cityDto(city1.getId(),city1.getName(),city1.getState()));
+         cityDtos.add(new cityResponseDto(city1.getId(),city1.getName(),city1.getState()));
      }
      if (cityDtos.isEmpty()) {
          throw new NotFoundException("No records Available , Create new One ");
