@@ -21,6 +21,7 @@ public class CityService {
     }
 
 // Create service
+
     /**
      * service -  check city already exist or not , if exist throw error else create new save and return as dto object */
 
@@ -29,9 +30,9 @@ public class CityService {
         String name = req.name().trim();
         String state = req.state().trim();
 
-        if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,  state)) {
+        if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,state)) {
             throw new AlreadyExistException(
-                    "City already exists in this state"
+                    "City : " +name+" "+" already exists in state : " + state
             );
         }
 
@@ -41,12 +42,13 @@ public class CityService {
 
          City savedCity = cityrepo.save(city);
 
-         return new CityResponseDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
+         return toResponse(savedCity);
 
     }
 
 
     // Update service
+
 /**
  * service first check  incoming id exist or not if not , notfoundexception , if yes check does old and new data not same
  * update value via setters, and save, return CityResponseDto with updated data to controller
@@ -68,7 +70,7 @@ public class CityService {
         city.setState(state);
         City savedCity = cityrepo.save(city);
 
-        return new CityResponseDto(savedCity.getId(),savedCity.getName(),savedCity.getState());
+        return toResponse(savedCity);
 
  }
 
@@ -78,19 +80,57 @@ public class CityService {
 
      ArrayList<CityResponseDto> cityDtos = new ArrayList<>();
 
-     for (City city1 : cityrepo.findAll()) {
-         cityDtos.add(new CityResponseDto(city1.getId(),city1.getName(),city1.getState()));
+     for (City city : cityrepo.findAll()) {
+         cityDtos.add(toResponse(city));
      }
-
      return cityDtos;
  }
 
  // Delete
     public void deleteCity(Long id ) {
-     City city = cityrepo.findById(id).orElse(null);
-     if (city == null) {
-            throw new NotFoundException("Record Not Found , Delete Unsuccessful ");
-     }
+        City city = cityrepo.findById(id).orElseThrow(() -> new NotFoundException("City not found"));
         cityrepo.delete(city);
+    }
+
+    // Create Cities
+
+    /**  It receives CityResquestDto objects list  , each object consist of name and state property
+     *  For each object of list , first we check it exist or not ,
+     * if exist - name and state both are required to be same,  also not case-sensitive so, use NameIgnoreCaseAndStateIgnoreCase
+     * NameIgnoreCaseAndStateIgnoreCase  It treates Delhi / DELHI / delhi as a same text .
+     * For Each Object we create transient Object of entity class , then
+     * List of transient objects followed by persistence step ,
+     * followed by entity lifecycle remaining steps
+     * Now for Saved cities that are list of objects , each object is instance of City Entity ,
+     * Mapp / For each object of list we create A CityResponseDto object and store them as a list .
+     * finally return to controller which recieve the list and response . */
+
+    public List<CityResponseDto> createCities(List<CityRequestDto> requests) {
+           List<City> citylist = requests .stream()
+                   .map(req -> {
+                       String name = req.name().trim();
+                       String state = req.state().trim();
+
+                       if(cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,state)){
+                           throw  new AlreadyExistException( "City : " +name+" "+" already exists in state : " + state );
+                       }
+
+                       City city = new City();
+                       city.setName(name);
+                       city.setState(state);
+
+                       return city ;
+                   }) .toList();
+
+           List<City> savedCities = cityrepo.saveAll(citylist);
+
+            //List<CityResponseDto> cityDtos = savedCities.stream().map(city -> toResponse(city)).toList();
+
+           return  savedCities.stream().map(city -> toResponse(city)).toList();
+    }
+
+
+    private CityResponseDto toResponse(City city) {
+        return new CityResponseDto(city.getId(), city.getName(), city.getState());
     }
 }

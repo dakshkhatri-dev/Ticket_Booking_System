@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // ---------- Custom exceptions ----------
+    // ---------- Custom exceptions ---------- // I DID
 
     @ExceptionHandler(AlreadyExistException.class)
     public ResponseEntity<ApiErrorResponse> handleAlreadyExist(AlreadyExistException e) {
@@ -38,7 +38,7 @@ public class GlobalExceptionHandler {
                 .body(new ApiErrorResponse(e.getMessage(), "NOT_FOUND"));
     }
 
-    // ---------- Validation ----------
+    // ---------- Validation ---------- // I DID
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(MethodArgumentNotValidException e) {
@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
                 .body(new ApiErrorResponse(message, "VALIDATION_ERROR"));
     }
 
-    // ---------- Request problems ----------
+    // ---------- Request problems ---------- // AI suggested
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiErrorResponse> handleUnreadableBody(HttpMessageNotReadableException e) {
@@ -81,7 +81,7 @@ public class GlobalExceptionHandler {
                 .body(new ApiErrorResponse("Endpoint not found", "NOT_FOUND"));
     }
 
-    // ---------- Database ----------
+  // ---------- Database ---------- // AI suggested
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiErrorResponse> handleDataIntegrity(DataIntegrityViolationException e) {
@@ -92,7 +92,7 @@ public class GlobalExceptionHandler {
                 .body(new ApiErrorResponse("Request conflicts with existing data", "DATA_CONFLICT"));
     }
 
-    // ---------- Anything unexpected ----------
+    // ---------- Anything unexpected ---------- // I DID
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleAnyException(Exception e) {
