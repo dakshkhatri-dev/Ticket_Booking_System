@@ -10,14 +10,14 @@ import lombok.Setter;
         name = "cities",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_name_state",
-                        columnNames = {"name", "state_id"}
+                        name = "uk_city_name_state",
+                        columnNames = {"city_name", "state_id"}
                 )
         }
 )
 @Getter
 @Setter
-@NoArgsConstructor
+
 public class City {
 
     @Id

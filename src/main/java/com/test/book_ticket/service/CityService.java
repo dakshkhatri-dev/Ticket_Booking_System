@@ -9,6 +9,7 @@ import com.test.book_ticket.exception.AlreadyExistException;
 import com.test.book_ticket.exception.NotFoundException;
 import com.test.book_ticket.repository.CityRepo;
 import com.test.book_ticket.repository.StateRepo;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -63,10 +64,10 @@ public class CityService {
      City city = cityrepo.findById(id).orElseThrow(() -> new NotFoundException("City not found"));
 
 
-     if (cityrepo.existsByNameIgnoreCaseAndStateIdAndIdNot(name,state.getId(),id)) {
+     if (cityrepo.existsByNameIgnoreCaseAndStateIdAndIdNot(name, req.state_id(), id)) {
          throw new AlreadyExistException("City already exists in this state");
      }
-
+         
         city.setName(name);
         city.setState(state);
         City savedCity = cityrepo.save(city);
@@ -102,14 +103,15 @@ public class CityService {
      * Mapp / For each object of list we create A CityResponseDto object and store them as a list .
      * finally return to controller which recieve the list and response . */
 
+    @Transactional
     public List<CityResponseDto> createCities(List<CityRequestDto> requests) {
            List<City> citylist = requests .stream()
                    .map(req -> {
                        String name = req.name().trim();
                        State state =  staterepo.findById(req.state_id()).orElseThrow(()-> new NotFoundException("state not found"));
 
-                       if(cityrepo.existsByNameIgnoreCaseAndStateId(name,state.getId())){
-                           throw  new AlreadyExistException( "City : " +name+" "+" already exists in state : " + state.getName() + ""+""+state.getCode() );
+                       if(cityrepo.existsByNameIgnoreCaseAndStateId(name,req.state_id())){
+                           throw  new AlreadyExistException( "City : " +name+" "+" already exists in state : " + state.getName() + ""+"StateCode : "+state.getCode() );
                        }
 
                        City city = new City();

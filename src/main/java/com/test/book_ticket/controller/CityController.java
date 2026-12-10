@@ -5,12 +5,14 @@ import com.test.book_ticket.service.CityService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
 
+@Validated
 @RestController
 @RequestMapping("/api/v1")
 public class CityController {
@@ -49,7 +51,7 @@ public class CityController {
      * It returns list of objects , each object is instance of CityResponseDto */
 
     @PostMapping("/city/bulk")
-    public ResponseEntity<ApiSuccessResponse<List<CityResponseDto>>> createcitybulk (@RequestBody List<CityRequestDto> req){
+    public ResponseEntity<ApiSuccessResponse<List<CityResponseDto>>> createcitybulk (@Valid @RequestBody List<CityRequestDto> req){
                              List<CityResponseDto>   createdCities = cityService.createCities(req) ;
 
                  return ResponseEntity.ok(new ApiSuccessResponse<>("CREATE_SUCCESS",createdCities));

@@ -9,7 +9,7 @@ import lombok.Setter;
 @Table(name = "States")
 @Getter
 @Setter
-@NoArgsConstructor
+
 public class State {
 
     @Id
