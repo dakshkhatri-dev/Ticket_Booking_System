@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface cityRepo extends JpaRepository<City,Long> {
+public interface CityRepo extends JpaRepository<City,Long> {
 
     boolean existsByNameAndState(String name, String state);
 }

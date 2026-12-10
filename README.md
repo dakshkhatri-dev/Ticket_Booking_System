@@ -3,7 +3,7 @@
 A simplified movie ticket booking platform (BookMyShow-style clone) built as a portfolio project.
 **Version 1** focuses on a clear, easy-to-understand booking flow without complex distributed-system concerns.
 
-> **Status:** Project proposal – submitted for approval before development begins.
+> **Status:** Project  - In Progress.
 
 ---
 

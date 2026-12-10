@@ -1,7 +1,7 @@
 package com.test.book_ticket.controller;
 
 import com.test.book_ticket.dto.*;
-import com.test.book_ticket.service.cityService;
+import com.test.book_ticket.service.CityService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 
@@ -13,29 +13,28 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1")
-public class cityController {
+public class CityController {
 
-      private  cityService cityService;
-      public cityController(cityService cityService) {
+      private final CityService cityService;
+      public CityController(CityService cityService) {
           this.cityService = cityService;
       }
 
       /**  secured
        * ApiRequestCity - it is a Dto for incoming request for post , it includes name and state .
        * ApiSuccessResponse - it is a common success response consist of message and body
-       * cityDto -  it is an object for created or updated entity , used to take data from database and then return to client
        * cityService -  verifies incoming name and state may not exist in records , and create new entity save and then update cityDto for return to controller .
        * Controller -  in return generated response with Response Entity .status .body
        * Exception - Already Exist Exception //  MethodArgumentNotValidException*/
     @PostMapping("/city")
-    public ResponseEntity<ApiSuccessResponse<cityResponseDto>> createCity(@Valid  @RequestBody cityRequestDto cityRequestDto){
+    public ResponseEntity<ApiSuccessResponse<CityResponseDto>> createCity(@Valid  @RequestBody CityRequestDto cityRequestDto){
 
-         cityResponseDto  createdData = cityService.createCity(cityRequestDto);
+         CityResponseDto createdData = cityService.createCity(cityRequestDto);
 
        URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(createdData.Id())
+                .buildAndExpand(createdData.id())
                 .toUri();
 
         return ResponseEntity.created(location)
@@ -43,13 +42,12 @@ public class cityController {
     }
 
 
-    @PutMapping("/city")
-    /** secured
-     * cityDto here - used as receiver and response both
-     * Exceptions -  Not Found Exception // Already Exist Exception //MethodArgumentNotValidException*/
-    public ResponseEntity<ApiSuccessResponse<cityResponseDto>> updateCity(@Valid  @RequestBody cityResponseDto req ){
+    @PutMapping("/city/{id}")
+    /** secured - To be done
+          * Exceptions -  Not Found Exception // Already Exist Exception //MethodArgumentNotValidException*/
+    public ResponseEntity<ApiSuccessResponse<CityResponseDto>> updateCity(@Valid  @RequestBody CityRequestDto req ,@PathVariable Long id){
 
-        cityResponseDto updatedData = cityService.updateCity(req);
+        CityResponseDto updatedData = cityService.updateCity(req ,id);
 
         return ResponseEntity.ok().body(new ApiSuccessResponse<>(" UPDATE_SUCCESS ",updatedData));
     }
@@ -60,9 +58,9 @@ public class cityController {
      * GET -  get record list send to client
      * It uses success response send single object or list
      * Exceptions -  record not found [class - NOT found Exception ]*/
-    public ResponseEntity<ApiSuccessResponse<List<cityResponseDto>>> getCity(){
+    public ResponseEntity<ApiSuccessResponse<List<CityResponseDto>>> getCity(){
 
-            List<cityResponseDto> cityList = cityService.getAllCity();
+            List<CityResponseDto> cityList = cityService.getAllCity();
 
        return ResponseEntity.ok().body(new ApiSuccessResponse<>(" GET_SUCCESS ",cityList));
     }
@@ -75,11 +73,7 @@ public class cityController {
 
     @DeleteMapping("/city/{id}")
     public ResponseEntity<Void>  deleteCity(@PathVariable Long id){
-            boolean deleted = cityService.deleteCity(id);
-
-            if(deleted){
+            cityService.deleteCity(id);
             return ResponseEntity.noContent().build();
-            }
-            return ResponseEntity.badRequest().build();
     }
 }
