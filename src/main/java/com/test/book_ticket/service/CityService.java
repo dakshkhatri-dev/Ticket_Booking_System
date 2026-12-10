@@ -4,20 +4,21 @@ package com.test.book_ticket.service;
 import com.test.book_ticket.dto.CityRequestDto;
 import com.test.book_ticket.dto.CityResponseDto;
 import com.test.book_ticket.entity.City;
+import com.test.book_ticket.entity.State;
 import com.test.book_ticket.exception.AlreadyExistException;
 import com.test.book_ticket.exception.NotFoundException;
 import com.test.book_ticket.repository.CityRepo;
+import com.test.book_ticket.repository.StateRepo;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class CityService {
     private final CityRepo cityrepo ;
-
-    public CityService(CityRepo cityrepo){
+    private final StateRepo staterepo ;
+    public CityService(CityRepo cityrepo , StateRepo staterepo) {
         this.cityrepo = cityrepo ;
+        this.staterepo = staterepo ;
     }
 
 // Create service
@@ -28,9 +29,9 @@ public class CityService {
     public CityResponseDto createCity(CityRequestDto req) {
 
         String name = req.name().trim();
-        String state = req.state().trim();
+        State state = staterepo.findById(req.state_id()).orElseThrow(()-> new NotFoundException("state not found"));
 
-        if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,state)) {
+        if (cityrepo.existsByNameIgnoreCaseAndStateId(name,state.getId())) {
             throw new AlreadyExistException(
                     "City : " +name+" "+" already exists in state : " + state
             );
@@ -39,7 +40,6 @@ public class CityService {
         City city = new City();
           city.setName(name);
           city.setState(state);
-
          City savedCity = cityrepo.save(city);
 
          return toResponse(savedCity);
@@ -57,12 +57,13 @@ public class CityService {
  public CityResponseDto updateCity(CityRequestDto req , Long id) {
 
      String name = req.name().trim();
-     String state = req.state().trim();
 
-        City city = cityrepo.findById(id).orElseThrow(() -> new NotFoundException("City not found"));
+     State state = staterepo.findById(req.state_id()).orElseThrow(()-> new NotFoundException("state not found"));
+
+     City city = cityrepo.findById(id).orElseThrow(() -> new NotFoundException("City not found"));
 
 
-     if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCaseAndIdNot(name, state, id)) {
+     if (cityrepo.existsByNameIgnoreCaseAndStateIdAndIdNot(name,state.getId(),id)) {
          throw new AlreadyExistException("City already exists in this state");
      }
 
@@ -78,12 +79,8 @@ public class CityService {
 
  public List<CityResponseDto> getAllCity(){
 
-     ArrayList<CityResponseDto> cityDtos = new ArrayList<>();
-
-     for (City city : cityrepo.findAll()) {
-         cityDtos.add(toResponse(city));
-     }
-     return cityDtos;
+         List<City> cityList = cityrepo.findAll();
+         return cityList.stream().map(city -> toResponse(city)).toList();
  }
 
  // Delete
@@ -109,10 +106,10 @@ public class CityService {
            List<City> citylist = requests .stream()
                    .map(req -> {
                        String name = req.name().trim();
-                       String state = req.state().trim();
+                       State state =  staterepo.findById(req.state_id()).orElseThrow(()-> new NotFoundException("state not found"));
 
-                       if(cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,state)){
-                           throw  new AlreadyExistException( "City : " +name+" "+" already exists in state : " + state );
+                       if(cityrepo.existsByNameIgnoreCaseAndStateId(name,state.getId())){
+                           throw  new AlreadyExistException( "City : " +name+" "+" already exists in state : " + state.getName() + ""+""+state.getCode() );
                        }
 
                        City city = new City();
@@ -131,6 +128,6 @@ public class CityService {
 
 
     private CityResponseDto toResponse(City city) {
-        return new CityResponseDto(city.getId(), city.getName(), city.getState());
+        return new CityResponseDto(city.getId(), city.getName(), city.getState().getCode());
     }
 }

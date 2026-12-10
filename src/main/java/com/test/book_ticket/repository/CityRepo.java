@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface CityRepo extends JpaRepository<City,Long> {
 
     // CityRepo
-    boolean existsByNameIgnoreCaseAndStateIgnoreCase(String name, String state);
-    boolean existsByNameIgnoreCaseAndStateIgnoreCaseAndIdNot(String name, String state, Long id);
+    boolean existsByNameIgnoreCaseAndStateId(String name, Long stateId);
+    boolean existsByNameIgnoreCaseAndStateIdAndIdNot(String name, Long stateId, Long id);
 }

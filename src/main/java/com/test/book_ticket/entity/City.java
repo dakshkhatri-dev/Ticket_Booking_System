@@ -2,6 +2,7 @@ package com.test.book_ticket.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
@@ -10,24 +11,23 @@ import lombok.Setter;
         uniqueConstraints = {
                 @UniqueConstraint(
                         name = "uk_name_state",
-                        columnNames = {"name", "state"}
+                        columnNames = {"name", "state_id"}
                 )
         }
 )
 @Getter
 @Setter
+@NoArgsConstructor
 public class City {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "city_name" , nullable = false )
+    @Column(name = "city_name" , nullable = false  )
     private String name;
 
-
-    // State Column  prevents duplication of same city in same state, filter, can be a different table, IF feel messed  .
-    // One Possible Bug - if State name written with different spellings it will be a problem , and also for name of city .
-    @Column(name = "state" , nullable = false )
-    private String state;
+   @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "State_id" , nullable = false)
+    private State state;
 }
