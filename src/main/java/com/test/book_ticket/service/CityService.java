@@ -29,7 +29,7 @@ public class CityService {
         String name = req.name().trim();
         String state = req.state().trim();
 
-        if (cityrepo.existsByNameAndState(name,  state)) {
+        if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCase(name,  state)) {
             throw new AlreadyExistException(
                     "City already exists in this state"
             );
@@ -57,14 +57,12 @@ public class CityService {
      String name = req.name().trim();
      String state = req.state().trim();
 
-        City city = cityrepo.findById(id).orElse(null);
+        City city = cityrepo.findById(id).orElseThrow(() -> new NotFoundException("City not found"));
 
-        if (city == null) {
-            throw new NotFoundException("City not found , please create a new one");
-        }
-        if (city.getName().equals(name)&& city.getState().equals(state)) {
-            throw new AlreadyExistException("New value must be different from existing !");
-        }
+
+     if (cityrepo.existsByNameIgnoreCaseAndStateIgnoreCaseAndIdNot(name, state, id)) {
+         throw new AlreadyExistException("City already exists in this state");
+     }
 
         city.setName(name);
         city.setState(state);
