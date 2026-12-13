@@ -31,7 +31,7 @@ public class CityController {
        * Exception - Already Exist Exception //  MethodArgumentNotValidException*/
 
     @PostMapping("/city")
-    public ResponseEntity<ApiSuccessResponse<CityResponseDto>> createCity(@Valid  @RequestBody CityRequestDto cityRequestDto){
+    public ResponseEntity<ApiSuccessResponse<?>> createCity(@Valid  @RequestBody CityRequestDto cityRequestDto){
 
          CityResponseDto createdData = cityService.createCity(cityRequestDto);
 
@@ -51,7 +51,7 @@ public class CityController {
      * It returns list of objects , each object is instance of CityResponseDto */
 
     @PostMapping("/city/bulk")
-    public ResponseEntity<ApiSuccessResponse<List<CityResponseDto>>> createcitybulk (@Valid @RequestBody List<CityRequestDto> req){
+    public ResponseEntity<ApiSuccessResponse<?>> createcitybulk (@Valid @RequestBody List<CityRequestDto> req){
                              List<CityResponseDto>   createdCities = cityService.createCities(req) ;
 
                  return ResponseEntity.ok(new ApiSuccessResponse<>("CREATE_SUCCESS",createdCities));
@@ -64,7 +64,7 @@ public class CityController {
      * Exceptions -  Not Found Exception // Already Exist Exception //MethodArgumentNotValidException*/
 
     @PutMapping("/city/{id}")
-    public ResponseEntity<ApiSuccessResponse<CityResponseDto>> updateCity(@Valid  @RequestBody CityRequestDto req ,@PathVariable Long id){
+    public ResponseEntity<ApiSuccessResponse<?>> updateCity(@Valid  @RequestBody CityRequestDto req ,@PathVariable Long id){
 
         CityResponseDto updatedData = cityService.updateCity(req ,id);
 
@@ -79,7 +79,7 @@ public class CityController {
      * Exceptions -  record not found [class - NOT found Exception ]*/
 
     @GetMapping("/city")
-    public ResponseEntity<ApiSuccessResponse<List<CityResponseDto>>> getCity(){
+    public ResponseEntity<ApiSuccessResponse<?>> getCity(){
 
             List<CityResponseDto> cityList = cityService.getAllCity();
 

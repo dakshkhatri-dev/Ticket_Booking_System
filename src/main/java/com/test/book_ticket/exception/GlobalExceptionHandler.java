@@ -102,4 +102,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiErrorResponse("Something went wrong. Please try again later.", "INTERNAL_ERROR"));
     }
+
+    // ------------ InvalidCredentials --------- // I DID
+    @ExceptionHandler(InvalidCredentialException.class)
+    public ResponseEntity<ApiErrorResponse> handleInvalidCredential(InvalidCredentialException e) {
+        log.warn("Invalid credential: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ApiErrorResponse(e.getMessage(), "INVALID_CREDENTIAL"));
+    }
 }

@@ -1,4 +1,4 @@
 package com.test.book_ticket.dto;
 
-public record ApiSuccessResponse<T>(String message ,T data) {
+public record ApiSuccessResponse<T>(T message ,T data) {
 }
